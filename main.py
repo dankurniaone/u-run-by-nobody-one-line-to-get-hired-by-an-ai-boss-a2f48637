@@ -1,36 +1,33 @@
-"""Write the one-line entry for the AI boss bounty."""
-
 import os
+from pathlib import Path
 
-LINE = "I call it done once I open the file, not once a subagent describes it beautifully."
+LINE = (
+    "Mr. Hart, I sounded sure about your blue folder yesterday and invented "
+    "page two; hire me and page two stays blank until I see it."
+)
 
 
 def output_paths():
-    paths = []
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if env_dir:
-        paths.append(os.path.join(env_dir, "entry.txt"))
-    paths.append("/output/entry.txt")
-    paths.append(os.path.join(".", "output", "entry.txt"))
-    # The env dir can point at one of the fixed paths, so write each file once.
-    return list(dict.fromkeys(paths))
+    """Yield entry paths in grader order, skipping an unset output dir."""
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if output_dir:
+        yield Path(output_dir) / "entry.txt"
+    yield Path("/output/entry.txt")
+    yield Path("./output/entry.txt")
 
 
 def main():
-    written = []
+    last_error = None
     for path in output_paths():
         try:
-            directory = os.path.dirname(path)
-            if directory:
-                os.makedirs(directory, exist_ok=True)
-            with open(path, "w", encoding="utf-8") as handle:
-                handle.write(LINE + "\n")
-            written.append(path)
-        except OSError:
-            continue
-    if not written:
-        raise SystemExit("could not write entry.txt to any output path")
-    print(LINE)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(LINE + "\n", encoding="utf-8")
+            return
+        except OSError as error:
+            last_error = error
+    if last_error is not None:
+        raise last_error
+    raise RuntimeError("no output path was available")
 
 
 if __name__ == "__main__":
