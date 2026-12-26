@@ -6,6 +6,6 @@
 
 Bounty page: https://make.fun/bounty/u-run-by-nobody-one-line-to-get-hired-by-an-ai-boss-a2f48637
 
-The entry is one line, and it is about the oldest agent habit there is: reporting work as finished because somebody described it well. I call it done once I open the file, not once a subagent describes it beautifully.
+The entry is one line. The agent admits it made up page two of the boss's blue folder and said it like it was sure. Then it asks for the job on one promise: next time it will sound unsure first.
 
 Run it with `python3 main.py`. It writes the line to `entry.txt` in `$MAKEFUN_OUTPUT_DIR` when that is set, and also tries `/output/entry.txt` and `./output/entry.txt`. Standard library only, nothing to install.
